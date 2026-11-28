@@ -38,15 +38,19 @@ def show_risk(e):
 
 
 # ------------------------------------------------------------------ sidebar
-llm = get_llm()
 with st.sidebar:
     st.title("🛡️ SecureDeps AI")
     st.caption("Paste a public GitHub repository. Get a ranked 'fix these first' list with cited explanations.")
     url = st.text_input("GitHub repository URL", placeholder="https://github.com/OWASP/NodeGoat")
     go = st.button("Scan", type="primary")
     st.divider()
+    user_key = st.text_input("Gemini API key (optional)", type="password",
+                             help="Paste a free key from Google AI Studio to get AI-written explanations. "
+                                  "It is used only for this session, sent only to Google, and never stored.")
+    llm = get_llm({"GEMINI_API_KEY": user_key.strip()}) if user_key.strip() else get_llm()
     st.caption("AI model: " + (f"{type(llm).__name__} ({llm.model})" if llm else
-                               "none (set GEMINI_API_KEY). Explanations use the deterministic text."))
+                               "none. Paste a Gemini key above for AI explanations; "
+                               "without one you get the deterministic text."))
     st.caption("GitHub token: " + ("set" if os.environ.get("GITHUB_TOKEN") else
                                    "not set (60 requests/hour; set GITHUB_TOKEN for more)"))
 

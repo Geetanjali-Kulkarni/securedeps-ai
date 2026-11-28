@@ -1,2 +1,2 @@
-streamlit>=1.40
-pandas
+# The dashboard needs everything in requirements.txt (Streamlit and pandas are listed there too).
+-r requirements.txt
