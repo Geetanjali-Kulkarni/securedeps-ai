@@ -4,6 +4,8 @@
 
 **Which vulnerable dependency should you fix first?**
 
+**Live demo:** https://securedeps-ai.streamlit.app (paste a public GitHub repository; to get AI-written explanations, paste your own free Gemini key in the sidebar. The free host sleeps when idle, so the first load can take a minute.)
+
 Paste a public GitHub repository. SecureDeps AI reads its lockfiles, checks every dependency against
 public vulnerability data, and ranks the findings by how likely they are to hurt you, not just by how
 "severe" they look. An AI layer then explains each fix using the advisories and release notes, with a
